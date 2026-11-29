@@ -1,0 +1,32 @@
+{
+  "category": "Portal User Navigation Guides",
+  "version": "1.0.0",
+  "last_updated": "2026-11-17",
+  "articles": [
+    {
+      "id": "GUIDE-STU-01",
+      "title": "Student Portal Feature Navigation",
+      "tags": ["student portal", "dashboard", "how to check attendance", "how to view results", "how to view timetable", "how to view fees", "notifications"],
+      "summary": "Step-by-step navigation guidance for all student self-service modules.",
+      "content": "Student Portal Guide:\n1. Dashboard (`student/dashboard.html`): View welcome banner, enrolled subjects summary, overall attendance metric, pending fees counter, and recent announcements.\n2. Profile (`student/profile.html`): Inspect read-only student personal data, USN, contact info, and program status.\n3. Enrollments (`student/subjects.html`): View registered subjects, credits, and course coordinators.\n4. Attendance (`student/attendance.html`): Inspect subject-wise attendance percentages, session counts, and filter by PRESENT/ABSENT.\n5. Results (`student/results.html`): View published marks, letter grades, SGPA, and semester transcripts (private to your account).\n6. Fees (`student/fees.html`): Review invoice details, amount paid, and receipts.\n7. Timetable (`student/timetable.html`): View weekly lecture hours and room numbers.\n8. Notifications (`student/notifications.html`): Read institutional broadcast announcements and targeted alerts.",
+      "source": "Student Portal User Manual v1.0"
+    },
+    {
+      "id": "GUIDE-FAC-01",
+      "title": "Faculty Portal Feature Navigation",
+      "tags": ["faculty portal", "mark attendance", "enter results", "assigned subjects", "faculty timetable", "faculty notifications"],
+      "summary": "Navigation and operational instructions for faculty members managing courses, attendance, and evaluation.",
+      "content": "Faculty Portal Guide:\n1. Dashboard (`faculty/dashboard.html`): Summary metrics including total assigned subjects, scheduled exams, and weekly lecture slots.\n2. Assigned Subjects (`faculty/faculty-subjects.html`): View courses allocated to you for teaching.\n3. Enrollments (`faculty/enrollments.html`): View students registered for your assigned courses.\n4. Attendance Ledger (`faculty/attendance.html`): Record daily student attendance and filter by subject, date, or status.\n5. Examinations (`faculty/examinations.html`): View examination schedules for your courses.\n6. Results Ledger (`faculty/results.html`): Enter and review student evaluation marks and letter grades.\n7. Timetable (`faculty/timetable.html`): Inspect personal weekly teaching schedule.",
+      "source": "Faculty Portal User Manual v1.0"
+    },
+    {
+      "id": "GUIDE-ADM-01",
+      "title": "Administrator Portal Feature Navigation",
+      "tags": ["admin portal", "manage users", "allocate faculty", "audit logs", "manage courses", "csv export"],
+      "summary": "Comprehensive navigation guide for institutional administrators overseeing academic governance.",
+      "content": "Administrator Portal Guide:\n1. Dashboard (`admin/dashboard.html`): View campus-wide counts of users, students, faculty, and departments.\n2. User Management (`admin/users.html`): Provision and manage user accounts with role assignments.\n3. Academic Setup: Configure Departments (`admin/departments.html`), Courses (`admin/courses.html`), and Subjects (`admin/subjects.html`).\n4. Staff & Students: Manage Faculty Directory (`admin/faculty.html`) and Student Roster (`admin/students.html`).\n5. Allocations: Assign Faculty to Subjects (`admin/faculty-subjects.html`) and register Enrollments (`admin/enrollments.html`).\n6. Operations: Monitor Timetable (`admin/timetable.html`), Attendance (`admin/attendance.html`), Exams (`admin/examinations.html`), Results (`admin/results.html`), and Fees (`admin/fees.html`).\n7. Audit Trail (`admin/audit-logs.html`): Inspect security logs and export CSV reports.",
+      "source": "Administrator Portal User Manual v1.0"
+    }
+  ]
+}
+

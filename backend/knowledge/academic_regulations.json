@@ -1,0 +1,32 @@
+{
+  "category": "Academic Regulations & Policies",
+  "version": "1.0.0",
+  "last_updated": "2026-11-17",
+  "articles": [
+    {
+      "id": "REG-ATT-01",
+      "title": "Minimum Attendance Requirement & Shortage Threshold",
+      "tags": ["attendance", "minimum attendance", "shortage", "eligibility", "75 percent", "absent", "attendance policy"],
+      "summary": "Institutional regulations mandate a strict minimum attendance threshold of 75.0% across all enrolled subjects to be eligible for end-semester examinations.",
+      "content": "Under institutional academic regulations, every student must maintain a minimum overall and subject-wise attendance of 75.0% during the semester. Students whose attendance falls below 75.0% in any subject are classified as having an attendance shortage and will receive an Attendance Shortage Advisory Notice. Students with unresolved shortages (<75%) are disqualified from appearing in end-semester examinations for that subject unless a medical/institutional condonation is approved by the Academic Dean.",
+      "source": "Institutional Academic Regulations Manual (Section 4.1)"
+    },
+    {
+      "id": "REG-ATT-02",
+      "title": "Attendance Shortage Advisory Process",
+      "tags": ["shortage notice", "advisory", "attendance alert", "warning", "condonation", "meeting coordinator"],
+      "summary": "Automated and targeted shortage notices are delivered to students whose attendance is under 75%.",
+      "content": "When attendance drops below 75.0%, an Attendance Shortage Advisory Notice is published to the student's notification feed, and a warning indicator appears on their Attendance Ledger. Affected students must consult their Course Coordinator and Faculty Advisor immediately to review their record and submit required documentation.",
+      "source": "Institutional Academic Regulations Manual (Section 4.3)"
+    },
+    {
+      "id": "REG-ENR-01",
+      "title": "Course Registration & Credit Requirements",
+      "tags": ["course registration", "credits", "minimum credits", "semester credits", "core subjects", "electives"],
+      "summary": "Students must register for core and elective subjects at the beginning of each semester as specified by the curriculum structure.",
+      "content": "For post-graduate programs (MCA and MBA), each standard semester comprises 18 to 22 credits. Core theory subjects carry 4.0 credits each, while laboratory and practical courses carry 2.0 credits. Students must verify their enrolled subject list in the Student Portal under 'My Enrollments' within the first week of term.",
+      "source": "Curriculum & Credit Framework 2026"
+    }
+  ]
+}
+

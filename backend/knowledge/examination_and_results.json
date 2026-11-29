@@ -1,0 +1,32 @@
+{
+  "category": "Examinations & Grading Systems",
+  "version": "1.0.0",
+  "last_updated": "2026-11-17",
+  "articles": [
+    {
+      "id": "EXAM-SCH-01",
+      "title": "Examination Types & Schedules",
+      "tags": ["examinations", "mid-term", "final exam", "schedule", "hall ticket", "exam dates"],
+      "summary": "Academic evaluation consists of Continuous Internal Assessment (Mid-Term) and End-Semester Final Examinations.",
+      "content": "Each semester includes two formal evaluation milestones:\n1. Mid-Term Examination (CIE): Maximum Marks = 50. Conducted midway through the semester.\n2. Final End-Semester Examination (SEE): Maximum Marks = 100 (scaled or weighted per syllabus). Conducted at semester conclusion.\nStudents can inspect their examination schedule, venues, and timings in the Student Portal under 'Examinations'.",
+      "source": "Examination Manual & Policy (Section 2.1)"
+    },
+    {
+      "id": "EXAM-ELIG-01",
+      "title": "Hall Ticket & Examination Eligibility Criteria",
+      "tags": ["hall ticket", "eligibility", "exam criteria", "attendance requirement", "fee clearance"],
+      "summary": "To sit for examinations and download a hall ticket, a student must meet the 75% attendance threshold and clear pending semester fees.",
+      "content": "A student is granted eligibility for examinations only when:\n1. Overall attendance in the subject is at or above 75.0%.\n2. Tuition and examination fee dues for the semester are cleared.\nEligible students can view their hall ticket status directly in the Student Portal under 'Examinations'.",
+      "source": "Office of the Controller of Examinations"
+    },
+    {
+      "id": "EXAM-GRADE-01",
+      "title": "Letter Grading Scale & SGPA/CGPA Calculation",
+      "tags": ["grading scale", "letter grade", "sgpa", "cgpa", "marks", "o grade", "a+ grade", "pass mark", "fail"],
+      "summary": "The institution uses a 10-point credit-based grading scale ranging from 'O' (Outstanding) to 'F' (Fail).",
+      "content": "Grading scale definition:\n- Grade O (Outstanding): Marks >= 90% (Grade Point = 10.0)\n- Grade A+ (Excellent): Marks 80% to 89% (Grade Point = 9.0)\n- Grade A (Very Good): Marks 70% to 79% (Grade Point = 8.0)\n- Grade B+ (Good): Marks 60% to 69% (Grade Point = 7.0)\n- Grade B (Above Average): Marks 55% to 59% (Grade Point = 6.0)\n- Grade C (Pass): Marks 50% to 54% (Grade Point = 5.0)\n- Grade F (Fail): Marks < 50% (Grade Point = 0.0)\nSemester Grade Point Average (SGPA) is computed as: SGPA = Sum(Credits * Grade Point) / Sum(Credits).",
+      "source": "Evaluation & Grading Handbook (Section 5.2)"
+    }
+  ]
+}
+

@@ -1,0 +1,46 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Cross-Platform Academic Administration System Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "test": "node tests/verifyAuth.js",
+    "test:users": "node tests/verifyUsers.js",
+    "test:students": "node tests/verifyStudents.js",
+    "test:faculty": "node tests/verifyFaculty.js",
+    "test:subjects": "node tests/verifySubjects.js",
+    "test:courses": "node tests/verifyCourses.js",
+    "test:departments": "node tests/verifyDepartments.js",
+    "test:faculty-subjects": "node tests/verifyFacultySubjects.js",
+    "test:enrollments": "node tests/verifyEnrollments.js",
+    "test:attendance": "node tests/verifyAttendance.js",
+    "test:examinations": "node tests/verifyExaminations.js",
+    "test:results": "node tests/verifyResults.js",
+    "test:timetable": "node tests/verifyTimetable.js",
+    "test:fees": "node tests/verifyFees.js",
+    "test:notifications": "node tests/verifyNotifications.js",
+    "test:audit-logs": "node tests/verifyAuditLogs.js",
+    "test:all": "node tests/verifyAuth.js && node tests/verifyUsers.js && node tests/verifyStudents.js && node tests/verifyFaculty.js && node tests/verifySubjects.js && node tests/verifyCourses.js && node tests/verifyDepartments.js && node tests/verifyFacultySubjects.js && node tests/verifyEnrollments.js && node tests/verifyAttendance.js && node tests/verifyExaminations.js && node tests/verifyResults.js && node tests/verifyTimetable.js && node tests/verifyFees.js && node tests/verifyNotifications.js && node tests/verifyAuditLogs.js",
+    "setup-admin": "node scripts/setupAdmin.js",
+    "cleanup:tokens": "node scripts/cleanupTokens.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

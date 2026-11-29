@@ -1,0 +1,40 @@
+{
+  "category": "Institutional Frequently Asked Questions",
+  "version": "1.0.0",
+  "last_updated": "2026-11-17",
+  "articles": [
+    {
+      "id": "FAQ-GEN-01",
+      "title": "What should I do if my attendance drops below 75%?",
+      "tags": ["shortage help", "attendance low", "below 75", "what to do attendance", "condonation"],
+      "summary": "Steps for students who receive an attendance shortage alert.",
+      "content": "If your attendance falls below the mandatory 75.0% threshold:\n1. Check your Attendance Ledger (`student/attendance.html`) to identify which subjects have missed sessions.\n2. Meet with your respective subject faculty member and Course Coordinator immediately.\n3. If absences were due to verified medical illness or official institutional representation, submit genuine supporting certificates to the Dean of Academic Affairs within 7 working days to request attendance condonation.\n4. Remember that without authorized condonation, students below 75% are ineligible for final examinations in that course.",
+      "source": "Academic Affairs Student Advising FAQ"
+    },
+    {
+      "id": "FAQ-GEN-02",
+      "title": "How do I access and print my fee payment receipt?",
+      "tags": ["fee receipt", "print receipt", "fee proof", "payment confirmation"],
+      "summary": "Locating fee payment receipts in the Student Portal.",
+      "content": "To view your fee payment receipts, navigate to 'Fee Payments' in the student sidebar (`student/fees.html`). Each cleared invoice displays a 'PAID' status badge, transaction reference, payment timestamp, and an option to view or print the official digital receipt.",
+      "source": "Student Accounting Services"
+    },
+    {
+      "id": "FAQ-GEN-03",
+      "title": "Can other students see my grades or attendance?",
+      "tags": ["privacy", "peer grades", "can others see my marks", "confidentiality", "security"],
+      "summary": "Institutional data privacy guarantees for student academic ledgers.",
+      "content": "No. The Academic Administration System strictly enforces tenant isolation and student privacy. Student grade ledgers, evaluation marks, SGPA transcripts, fee invoices, and personal shortage advisories are strictly accessible only by the authenticated student themselves and authorized academic faculty/administrators. No student can view, search, or infer another student's academic records.",
+      "source": "Institutional Data Privacy & Governance Policy"
+    },
+    {
+      "id": "FAQ-GEN-04",
+      "title": "How do I reset my password if I forget it?",
+      "tags": ["forgot password", "password reset", "change password", "cannot login"],
+      "summary": "Password reset procedure using the institutional forgot password workflow.",
+      "content": "If you cannot sign in, click 'Forgot Password?' on the login page (`login.html` → `forgot-password.html`). Enter your registered institutional email. A secure 15-minute reset link will be dispatched. Open the link to set a new password meeting policy standards (minimum 10 characters, maximum 72 bytes).",
+      "source": "IT Services Authentication Guide"
+    }
+  ]
+}
+

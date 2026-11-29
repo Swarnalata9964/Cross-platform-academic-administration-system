@@ -1,0 +1,32 @@
+{
+  "category": "Curriculum, Courses & Departments",
+  "version": "1.0.0",
+  "last_updated": "2026-11-17",
+  "articles": [
+    {
+      "id": "CURR-DEP-01",
+      "title": "Academic Departments & Programs Offered",
+      "tags": ["departments", "mca", "mba", "programs", "degrees", "courses", "duration"],
+      "summary": "The institution houses the Department of Computer Applications (MCA) and the Department of Management Studies (MBA).",
+      "content": "The system administers two flagship post-graduate degree programs:\n1. Master of Computer Applications (MCA-PG): 2-Year Full-Time Program (4 Semesters) under the Department of Computer Applications.\n2. Master of Business Administration (MBA-PG): 2-Year Full-Time Program (4 Semesters) under the Department of Management Studies.\nBoth programs operate on a Choice-Based Credit System (CBCS).",
+      "source": "Institutional Academic Catalog 2026"
+    },
+    {
+      "id": "CURR-SUB-MCA1",
+      "title": "MCA Semester 1 Curriculum & Subjects",
+      "tags": ["mca semester 1", "subjects", "26mca11", "26mca12", "26mca13", "26mca14", "26mca15", "syllabus", "credits"],
+      "summary": "Official curriculum for MCA Semester 1 comprising 5 foundational technical courses (18.0 credits total).",
+      "content": "MCA Semester 1 coursework consists of:\n- 26MCA11: Advanced Data Structures and Algorithms (4.0 Credits, Theory)\n- 26MCA12: Advanced Computer Networks and Cloud Computing (4.0 Credits, Theory)\n- 26MCA13: Relational & Distributed Database Engineering (4.0 Credits, Theory)\n- 26MCA14: Modern Web Application Architecture & Full-Stack Development (4.0 Credits, Theory)\n- 26MCA15: Advanced Algorithms & Database Engineering Laboratory (2.0 Credits, Practical Lab)\nTotal semester load: 18.0 credits.",
+      "source": "MCA Syllabus & Course Guidelines 2026"
+    },
+    {
+      "id": "CURR-SUB-MBA1",
+      "title": "MBA Semester 1 Curriculum Structure",
+      "tags": ["mba semester 1", "mba subjects", "management", "business administration", "credits"],
+      "summary": "Core curriculum structure for MBA Semester 1 covering managerial economics, financial accounting, and organizational behavior.",
+      "content": "MBA Semester 1 provides foundational management education across quantitative methods, business economics, financial management, marketing essentials, and managerial communication. Total semester load: 20.0 credits.",
+      "source": "MBA Syllabus Handbook 2026"
+    }
+  ]
+}
+

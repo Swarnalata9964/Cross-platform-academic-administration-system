@@ -1,0 +1,24 @@
+{
+  "category": "Fee Payments & Academic Timetable",
+  "version": "1.0.0",
+  "last_updated": "2026-11-17",
+  "articles": [
+    {
+      "id": "FEE-PROC-01",
+      "title": "Semester Fee Structure & Payment Policies",
+      "tags": ["fees", "tuition fee", "fee payment", "due date", "receipt", "invoices", "payment status", "paid"],
+      "summary": "Semester fee invoices are generated per academic program and must be cleared prior to mid-term assessments.",
+      "content": "Tuition and institutional fees are billed at the commencement of each semester. Standard semester fee for MCA Semester 1 is ₹65,000 (standard rate) or ₹50,000 (subsidized/state quota rate per enrollment ledger). Invoices display invoice number, billing date, amount billed, and status (PAID or PENDING). Students can verify their invoice records and status in the Student Portal under 'Fee Payments'.",
+      "source": "Finance & Accounts Department Guidelines 2026"
+    },
+    {
+      "id": "TIME-SCHED-01",
+      "title": "Weekly Timetable & Lecture Timings",
+      "tags": ["timetable", "schedule", "classes", "lecture slots", "room 301", "lab timings", "working hours"],
+      "summary": "Classes run Monday through Friday between 09:00 AM and 04:30 PM with standard 90-minute lecture blocks.",
+      "content": "Academic schedules operate on fixed weekly time slots:\n- Period 1: 09:00 AM - 10:30 AM\n- Period 2: 10:45 AM - 12:15 PM\n- Lunch Break: 12:15 PM - 01:15 PM\n- Period 3: 01:15 PM - 02:45 PM\n- Period 4: 03:00 PM - 04:30 PM\nFor example, MCA Sem 1 core classes (26MCA11, 26MCA13) are scheduled on Monday, Tuesday, and Wednesday mornings in Room 301. Students view their active schedule under 'Timetable' in the portal.",
+      "source": "Master Academic Calendar & Timetable 2026"
+    }
+  ]
+}
+
