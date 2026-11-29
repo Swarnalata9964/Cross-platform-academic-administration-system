@@ -1,2 +1,2 @@
 # Cross-platform-academic-administration-system
-A cross-platform platform for efficient academic management, student administration, faculty management, and educational operations.
+A cross-platform academic administration system for managing students, faculty, academic records, attendance, and educational operations efficiently.
