@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faculty Subject Assignments - Academic Administration System">
+    <title>Faculty Subject Assignments - Academic Administration System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="admin-sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <a href="dashboard.html" class="sidebar-brand">
+                    <span>🎓</span> Admin Portal
+                </a>
+                <button type="button" class="btn btn-sm btn-outline-light d-lg-none" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link" id="nav-dashboard">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#submenu-users" class="sidebar-link sidebar-dropdown-toggle" id="nav-user-management" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="submenu-users">
+                        <span>👥 User Management</span>
+                        <span class="dropdown-chevron">▼</span>
+                    </a>
+                    <ul class="sidebar-submenu collapse" id="submenu-users">
+                        <li class="sidebar-subitem">
+                            <a href="users.html" class="sidebar-sublink" id="nav-users">
+                                <span>👤</span> User Accounts
+                            </a>
+                        </li>
+                        <li class="sidebar-subitem">
+                            <a href="students.html" class="sidebar-sublink" id="nav-students">
+                                <span>👨‍🎓</span> Student Management
+                            </a>
+                        </li>
+                        <li class="sidebar-subitem">
+                            <a href="faculty.html" class="sidebar-sublink" id="nav-faculty">
+                                <span>👩‍🏫</span> Faculty Management
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="departments.html" class="sidebar-link" id="nav-departments">
+                        <span>🏛️</span> Departments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="courses.html" class="sidebar-link" id="nav-courses">
+                        <span>🎓</span> Courses
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="subjects.html" class="sidebar-link" id="nav-subjects">
+                        <span>📚</span> Subjects
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="faculty-subjects.html" class="sidebar-link active" id="nav-faculty-subjects">
+                        <span>📋</span> Faculty Assignments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="enrollments.html" class="sidebar-link" id="nav-enrollments">
+                        <span>📝</span> Enrollments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="attendance.html" class="sidebar-link" id="nav-attendance">
+                        <span>📋</span> Attendance
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="examinations.html" class="sidebar-link" id="nav-examinations">
+                        <span>📝</span> Examinations
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="results.html" class="sidebar-link" id="nav-results">
+                        <span>🏆</span> Results
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="timetable.html" class="sidebar-link" id="nav-timetable">
+                        <span>🗓️</span> Timetable
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="fees.html" class="sidebar-link" id="nav-fees">
+                        <span>💰</span> Fees Management
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="notifications.html" class="sidebar-link" id="nav-notifications">
+                        <span>🔔</span> Notifications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="audit-logs.html" class="sidebar-link" id="nav-audit-logs">
+                        <span>🛡️</span> Audit Logs
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-details">
+                        <div class="sidebar-user-name" id="user-display-email">Admin User</div>
+                        <div class="sidebar-user-role" id="user-display-role">ADMINISTRATOR</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-main">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="top-header-title">Faculty Subject Assignments</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="ams-badge ams-badge-admin" id="role-badge">ADMIN</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="logout-btn" onclick="auth.logout()">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- Body Content -->
+            <main class="dashboard-body" id="main-content" tabindex="-1">
+                <div id="alert-container"></div>
+
+                <!-- Action Controls & Filters Bar -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-3">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-12 col-md-3">
+                                <label for="assignment-search-input" class="visually-hidden">Search faculty or subjects</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white text-muted" aria-hidden="true">🔍</span>
+                                    <input type="text" class="form-control" id="assignment-search-input" placeholder="Search faculty or subject..." aria-label="Search faculty or subjects">
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="assignment-faculty-filter" class="visually-hidden">Filter by faculty</label>
+                                <select class="form-select" id="assignment-faculty-filter" aria-label="Filter by faculty">
+                                    <option value="">All Faculty</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="assignment-subject-filter" class="visually-hidden">Filter by subject</label>
+                                <select class="form-select" id="assignment-subject-filter" aria-label="Filter by subject">
+                                    <option value="">All Subjects</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="assignment-status-filter" class="visually-hidden">Filter by status</label>
+                                <select class="form-select" id="assignment-status-filter" aria-label="Filter by status">
+                                    <option value="">All Statuses</option>
+                                    <option value="ACTIVE">ACTIVE</option>
+                                    <option value="INACTIVE">INACTIVE</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2 text-md-end">
+                                <button type="button" class="btn btn-primary-custom w-100" id="open-create-assignment-modal-btn">
+                                    + Add Assignment
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div id="assignments-table-container"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create / Edit Assignment Modal -->
+    <div class="modal fade" id="assignment-modal" tabindex="-1" aria-labelledby="assignment-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title font-weight-bold" id="assignment-modal-title">Create Faculty Assignment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="assignment-form" novalidate>
+                    <div class="modal-body p-4">
+                        <div id="modal-alert-container"></div>
+                        <input type="hidden" id="assignment-id-input">
+
+                        <div class="mb-3">
+                            <label for="assignment-faculty-input" class="form-label">Faculty Member <span class="text-danger">*</span></label>
+                            <select class="form-select" id="assignment-faculty-input" required>
+                                <option value="">Select Faculty...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="assignment-subject-input" class="form-label">Subject <span class="text-danger">*</span></label>
+                            <select class="form-select" id="assignment-subject-input" required>
+                                <option value="">Select Subject...</option>
+                            </select>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label for="assignment-academicyear-input" class="form-label">Academic Year <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="assignment-academicyear-input" required placeholder="e.g. 2025-2026" maxlength="20">
+                                <div class="form-text text-muted">Max 20 characters.</div>
+                            </div>
+                            <div class="col-6">
+                                <label for="assignment-section-input" class="form-label">Section <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="assignment-section-input" required placeholder="e.g. Section A" maxlength="20">
+                                <div class="form-text text-muted">Max 20 characters.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="assignment-status-input" class="form-label">Status <span class="text-danger">*</span></label>
+                            <select class="form-select" id="assignment-status-input" required>
+                                <option value="ACTIVE" selected>ACTIVE</option>
+                                <option value="INACTIVE">INACTIVE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom" id="assignment-submit-btn">Save Assignment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle & App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin/faculty-subjects.js"></script>
+</body>
+</html>

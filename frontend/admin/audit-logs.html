@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="System Audit Logs - Academic Administration System">
+    <title>System Audit Logs - Academic Administration System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="admin-sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <a href="dashboard.html" class="sidebar-brand">
+                    <span>🎓</span> Admin Portal
+                </a>
+                <button type="button" class="btn btn-sm btn-outline-light d-lg-none" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link" id="nav-dashboard">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#submenu-users" class="sidebar-link sidebar-dropdown-toggle" id="nav-user-management" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="submenu-users">
+                        <span>👥 User Management</span>
+                        <span class="dropdown-chevron">▼</span>
+                    </a>
+                    <ul class="sidebar-submenu collapse" id="submenu-users">
+                        <li class="sidebar-subitem">
+                            <a href="users.html" class="sidebar-sublink" id="nav-users">
+                                <span>👤</span> User Accounts
+                            </a>
+                        </li>
+                        <li class="sidebar-subitem">
+                            <a href="students.html" class="sidebar-sublink" id="nav-students">
+                                <span>👨‍🎓</span> Student Management
+                            </a>
+                        </li>
+                        <li class="sidebar-subitem">
+                            <a href="faculty.html" class="sidebar-sublink" id="nav-faculty">
+                                <span>👩‍🏫</span> Faculty Management
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="departments.html" class="sidebar-link" id="nav-departments">
+                        <span>🏛️</span> Departments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="courses.html" class="sidebar-link" id="nav-courses">
+                        <span>🎓</span> Courses
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="subjects.html" class="sidebar-link" id="nav-subjects">
+                        <span>📚</span> Subjects
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="faculty-subjects.html" class="sidebar-link" id="nav-faculty-subjects">
+                        <span>📋</span> Faculty Assignments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="enrollments.html" class="sidebar-link" id="nav-enrollments">
+                        <span>📝</span> Enrollments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="attendance.html" class="sidebar-link" id="nav-attendance">
+                        <span>📋</span> Attendance
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="examinations.html" class="sidebar-link" id="nav-examinations">
+                        <span>📝</span> Examinations
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="results.html" class="sidebar-link" id="nav-results">
+                        <span>🏆</span> Results
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="timetable.html" class="sidebar-link" id="nav-timetable">
+                        <span>🗓️</span> Timetable
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="fees.html" class="sidebar-link" id="nav-fees">
+                        <span>💰</span> Fees Management
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="notifications.html" class="sidebar-link" id="nav-notifications">
+                        <span>🔔</span> Notifications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="audit-logs.html" class="sidebar-link active" id="nav-audit-logs">
+                        <span>🛡️</span> Audit Logs
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-details">
+                        <div class="sidebar-user-name" id="user-display-email">Admin User</div>
+                        <div class="sidebar-user-role" id="user-display-role">ADMINISTRATOR</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-main">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="top-header-title">System Audit Logs</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="ams-badge ams-badge-admin" id="role-badge">ADMIN</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="logout-btn" onclick="auth.logout()">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <main class="dashboard-body" id="main-content" tabindex="-1">
+                <div id="alert-container"></div>
+
+                <!-- Page Intro Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-between gap-3">
+                        <div>
+                            <h2 class="h4 font-weight-bold text-primary mb-1">System Audit Trail</h2>
+                            <p class="text-secondary mb-0">Immutable records of administrative operations, security events, and system updates.</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" class="btn btn-outline-primary text-nowrap" id="export-audit-csv-btn" aria-label="Export audit logs to CSV file">
+                                <span>📥</span> Export CSV
+                            </button>
+                            <button type="button" class="btn btn-primary-custom text-nowrap" id="open-create-audit-modal-btn">
+                                <span>➕</span> Log System Event
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat Cards Grid -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Total Records</h3>
+                                <div class="stat-icon">🛡️</div>
+                            </div>
+                            <div class="stat-value" id="stat-total-logs">—</div>
+                            <p class="stat-desc">All historical audit log entries</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Filtered Count</h3>
+                                <div class="stat-icon">🔍</div>
+                            </div>
+                            <div class="stat-value" id="stat-filtered-logs">—</div>
+                            <p class="stat-desc">Records matching current filter</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Unique Actions</h3>
+                                <div class="stat-icon">⚡</div>
+                            </div>
+                            <div class="stat-value" id="stat-actions-count">—</div>
+                            <p class="stat-desc">Distinct action types recorded</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Log Protection</h3>
+                                <div class="stat-icon">🔒</div>
+                            </div>
+                            <div class="stat-value text-success">IMMUTABLE</div>
+                            <p class="stat-desc">Append-only security policy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Panel Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h3 class="h6 mb-0 font-weight-bold">Filter & Search Audit Logs</h3>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="audit-clear-filters-btn">Clear Filters</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="audit-search-input" class="form-label">Global Search</label>
+                                <input type="text" id="audit-search-input" class="form-control" placeholder="Search action, entity, details...">
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="audit-action-filter" class="form-label">Action</label>
+                                <input type="text" id="audit-action-filter" class="form-control" placeholder="e.g. CREATE_USER, LOGIN">
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="audit-entity-type-filter" class="form-label">Entity Type</label>
+                                <input type="text" id="audit-entity-type-filter" class="form-control" placeholder="e.g. USER, COURSE, FEE">
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <label for="audit-user-id-filter" class="form-label">Actor User ID</label>
+                                <input type="number" id="audit-user-id-filter" class="form-control" placeholder="e.g. 1" min="1">
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <label for="audit-entity-id-filter" class="form-label">Target Entity ID</label>
+                                <input type="number" id="audit-entity-id-filter" class="form-control" placeholder="e.g. 101" min="1">
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <label for="audit-start-date-filter" class="form-label">Start Date</label>
+                                <input type="date" id="audit-start-date-filter" class="form-control">
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <label for="audit-end-date-filter" class="form-label">End Date</label>
+                                <input type="date" id="audit-end-date-filter" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Log Data Table Card -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 border-bottom">
+                        <h3 class="h6 mb-0 font-weight-bold">Audit Records</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="audit-table-container"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- View Audit Log Details Modal -->
+    <div class="modal fade" id="audit-view-modal" tabIndex="-1" aria-labelledby="auditViewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="auditViewModalLabel">Audit Log Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Log ID</span>
+                            <span class="fs-6 fw-bold" id="view-log-id">—</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Timestamp</span>
+                            <span class="fs-6 fw-bold" id="view-created-at">—</span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Action</span>
+                            <span id="view-action-badge">—</span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Actor Email</span>
+                            <span class="fs-6" id="view-actor-email">—</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Actor Role</span>
+                            <span id="view-actor-role-badge">—</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Actor User ID</span>
+                            <span class="fs-6" id="view-actor-user-id">—</span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Entity Type</span>
+                            <span class="fs-6" id="view-entity-type">—</span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="text-secondary d-block fs-7 fw-semibold">Entity ID</span>
+                            <span class="fs-6" id="view-entity-id">—</span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-secondary d-block fs-7 fw-semibold mb-1">Payload / Additional Details</span>
+                        <pre class="bg-light p-3 border rounded text-dark fs-7 mb-0" style="max-height: 250px; overflow-y: auto;" id="view-details-content">None</pre>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Manual Audit Entry Modal -->
+    <div class="modal fade" id="audit-create-modal" tabIndex="-1" aria-labelledby="auditCreateModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="auditCreateModalLabel">Log Manual System Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="audit-create-form" novalidate>
+                    <div class="modal-body">
+                        <div class="alert alert-info py-2 px-3 fs-7 mb-3">
+                            <strong>Note:</strong> Actor identity will automatically be bound to your authenticated user session.
+                        </div>
+                        <div class="mb-3">
+                            <label for="create-audit-action" class="form-label">Action Name <span class="text-danger">*</span></label>
+                            <input type="text" id="create-audit-action" class="form-control" placeholder="e.g. SYSTEM_CHECK, MANUAL_OVERRIDE" maxlength="50" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="create-audit-entity-type" class="form-label">Entity Type <span class="text-danger">*</span></label>
+                            <input type="text" id="create-audit-entity-type" class="form-control" placeholder="e.g. SYSTEM, USER, COURSE" maxlength="50" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="create-audit-entity-id" class="form-label">Target Entity ID <span class="text-danger">*</span></label>
+                            <input type="number" id="create-audit-entity-id" class="form-control" placeholder="Positive integer ID (e.g. 1)" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="create-audit-details" class="form-label">Details / Remarks</label>
+                            <textarea id="create-audit-details" class="form-control" rows="3" placeholder="Optional text description or JSON data..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom" id="submit-audit-btn">Create Audit Log</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle & App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin/audit-logs.js"></script>
+</body>
+</html>

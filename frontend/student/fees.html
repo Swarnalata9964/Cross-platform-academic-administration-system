@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fee Payments - Student Portal - Academic Administration System">
+    <title>Fee Payments - Student Portal - Academic Administration System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="student-sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <a href="dashboard.html" class="sidebar-brand">
+                    <span>👨‍🎓</span> Student Portal
+                </a>
+                <button type="button" class="btn btn-sm btn-outline-light d-lg-none" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link" id="nav-dashboard">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="profile.html" class="sidebar-link" id="nav-profile">
+                        <span>👤</span> My Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="enrollments.html" class="sidebar-link" id="nav-enrollments">
+                        <span>📝</span> My Enrollments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="attendance.html" class="sidebar-link" id="nav-attendance">
+                        <span>📋</span> Attendance
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="results.html" class="sidebar-link" id="nav-results">
+                        <span>📈</span> Grades &amp; Results
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="fees.html" class="sidebar-link active" id="nav-fees">
+                        <span>💳</span> Fee Payments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="timetable.html" class="sidebar-link" id="nav-timetable">
+                        <span>📅</span> Timetable
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="notifications.html" class="sidebar-link" id="nav-notifications">
+                        <span>🔔</span> Notifications
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-details">
+                        <div class="sidebar-user-name" id="user-display-email">Student User</div>
+                        <div class="sidebar-user-role">STUDENT ACCOUNT</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-main">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="top-header-title">Fee Payments</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="ams-badge ams-badge-student" id="role-badge">STUDENT</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="logout-btn" onclick="auth.logout()">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <main class="dashboard-body" id="main-content" tabindex="-1">
+                <div id="alert-container"></div>
+
+                <!-- Summary Metric Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Total Billed</h3>
+                                <div class="stat-icon">💳</div>
+                            </div>
+                            <div class="stat-value" id="stat-total-due">—</div>
+                            <p class="stat-desc">Cumulative fee invoices</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Total Paid</h3>
+                                <div class="stat-icon">✅</div>
+                            </div>
+                            <div class="stat-value text-success" id="stat-total-paid">—</div>
+                            <p class="stat-desc">Completed payments</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Outstanding Balance</h3>
+                                <div class="stat-icon">⚠️</div>
+                            </div>
+                            <div class="stat-value text-danger" id="stat-total-balance">—</div>
+                            <p class="stat-desc" id="stat-balance-desc">Remaining balance due</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Pending / Partial</h3>
+                                <div class="stat-icon">⏳</div>
+                            </div>
+                            <div class="stat-value text-warning" id="stat-pending-count">—</div>
+                            <p class="stat-desc" id="stat-pending-desc">Unpaid or partial fee records</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Controls Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-3 p-md-4">
+                        <div class="row g-3 align-items-center">
+                            <!-- Status Filter (Server-side) -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label for="filter-status" class="form-label small fw-semibold text-secondary mb-1">Status Filter</label>
+                                <select id="filter-status" class="form-select form-select-sm">
+                                    <option value="">All Statuses</option>
+                                    <option value="PAID">Paid</option>
+                                    <option value="PARTIAL">Partial</option>
+                                    <option value="PENDING">Pending</option>
+                                </select>
+                            </div>
+
+                            <!-- Academic Year Filter (Server-side) -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label for="filter-year" class="form-label small fw-semibold text-secondary mb-1">Academic Year</label>
+                                <input type="text" id="filter-year" class="form-control form-select-sm" placeholder="e.g. 2024-2025">
+                            </div>
+
+                            <!-- Fee Type Filter (Server-side) -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label for="filter-type" class="form-label small fw-semibold text-secondary mb-1">Fee Type</label>
+                                <input type="text" id="filter-type" class="form-control form-select-sm" placeholder="e.g. Tuition Fee">
+                            </div>
+
+                            <!-- Clear Filters Button -->
+                            <div class="col-12 col-md-3 d-flex align-items-end justify-content-md-end">
+                                <button type="button" id="btn-clear-filters" class="btn btn-outline-secondary btn-sm w-100">
+                                    <span>🔄</span> Clear Filters
+                                </button>
+                            </div>
+
+                            <!-- Search Input (Client-side) -->
+                            <div class="col-12">
+                                <label for="search-input" class="form-label small fw-semibold text-secondary mb-1">Search Records</label>
+                                <input type="text" id="search-input" class="form-control form-select-sm" placeholder="Search by fee type, receipt #, academic year, course...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fees List Card -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                        <h2 class="h6 fw-bold mb-0">💳 Fee Payment Records &amp; Receipts</h2>
+                        <span class="badge bg-light text-dark border font-monospace" id="fees-count-badge">0 Records</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="fees-table-container"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle & App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/student/fees.js"></script>
+</body>
+</html>

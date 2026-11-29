@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fees Management - Academic Administration System">
+    <title>Fees Management - Academic Administration System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="admin-sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <a href="dashboard.html" class="sidebar-brand">
+                    <span>🎓</span> Admin Portal
+                </a>
+                <button type="button" class="btn btn-sm btn-outline-light d-lg-none" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link" id="nav-dashboard">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#submenu-users" class="sidebar-link sidebar-dropdown-toggle" id="nav-user-management" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="submenu-users">
+                        <span>👥 User Management</span>
+                        <span class="dropdown-chevron">▼</span>
+                    </a>
+                    <ul class="sidebar-submenu collapse" id="submenu-users">
+                        <li class="sidebar-subitem">
+                            <a href="users.html" class="sidebar-sublink" id="nav-users">
+                                <span>👤</span> User Accounts
+                            </a>
+                        </li>
+                        <li class="sidebar-subitem">
+                            <a href="students.html" class="sidebar-sublink" id="nav-students">
+                                <span>👨‍🎓</span> Student Management
+                            </a>
+                        </li>
+                        <li class="sidebar-subitem">
+                            <a href="faculty.html" class="sidebar-sublink" id="nav-faculty">
+                                <span>👩‍🏫</span> Faculty Management
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="departments.html" class="sidebar-link" id="nav-departments">
+                        <span>🏛️</span> Departments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="courses.html" class="sidebar-link" id="nav-courses">
+                        <span>🎓</span> Courses
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="subjects.html" class="sidebar-link" id="nav-subjects">
+                        <span>📚</span> Subjects
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="faculty-subjects.html" class="sidebar-link" id="nav-faculty-subjects">
+                        <span>📋</span> Faculty Assignments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="enrollments.html" class="sidebar-link" id="nav-enrollments">
+                        <span>📝</span> Enrollments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="attendance.html" class="sidebar-link" id="nav-attendance">
+                        <span>📋</span> Attendance
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="examinations.html" class="sidebar-link" id="nav-examinations">
+                        <span>📝</span> Examinations
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="results.html" class="sidebar-link" id="nav-results">
+                        <span>🏆</span> Results
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="timetable.html" class="sidebar-link" id="nav-timetable">
+                        <span>🗓️</span> Timetable
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="fees.html" class="sidebar-link active" id="nav-fees">
+                        <span>💰</span> Fees Management
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="notifications.html" class="sidebar-link" id="nav-notifications">
+                        <span>🔔</span> Notifications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="audit-logs.html" class="sidebar-link" id="nav-audit-logs">
+                        <span>🛡️</span> Audit Logs
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-details">
+                        <div class="sidebar-user-name" id="user-display-email">Admin User</div>
+                        <div class="sidebar-user-role" id="user-display-role">ADMINISTRATOR</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-main">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="top-header-title">Fees Management</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="ams-badge ams-badge-admin" id="role-badge">ADMIN</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="logout-btn" onclick="auth.logout()">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- Body Content -->
+            <main class="dashboard-body" id="main-content" tabindex="-1">
+                <div id="alert-container"></div>
+
+                <!-- Multi-row Filter Bar -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-3">
+                        <!-- Row 1: Search + Student + Status + Fee Type + New Button -->
+                        <div class="row g-2 align-items-center mb-2">
+                            <div class="col-12 col-md-3">
+                                <label for="fee-search-input" class="visually-hidden">Search fees</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white text-muted" aria-hidden="true">🔍</span>
+                                    <input type="text" class="form-control" id="fee-search-input" placeholder="Search student, USN, receipt..." aria-label="Search fees">
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="fee-student-filter" class="visually-hidden">Filter by Student</label>
+                                <select class="form-select" id="fee-student-filter" title="Filter by Student" aria-label="Filter by Student">
+                                    <option value="">All Students</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="fee-status-filter" class="visually-hidden">Filter by Status</label>
+                                <select class="form-select" id="fee-status-filter" title="Filter by Status" aria-label="Filter by Status">
+                                    <option value="">All Statuses</option>
+                                    <option value="PENDING">PENDING</option>
+                                    <option value="PARTIAL">PARTIAL</option>
+                                    <option value="PAID">PAID</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="fee-type-filter" class="visually-hidden">Filter by Fee Type</label>
+                                <input type="text" class="form-control" id="fee-type-filter" placeholder="Fee Type" title="Filter by Fee Type (e.g. TUITION)" aria-label="Filter by Fee Type" maxlength="50">
+                            </div>
+                            <div class="col-6 col-md-2 text-md-end">
+                                <button type="button" class="btn btn-primary-custom w-100" id="open-create-fee-modal-btn">
+                                    + Add Fee Invoice
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Row 2: Acad Year + Course + Dept + Due Date + Receipt No + Overdue + Clear -->
+                        <div class="row g-2 align-items-center">
+                            <div class="col-6 col-md-2">
+                                <label for="fee-academic-year-filter" class="visually-hidden">Filter by Academic Year</label>
+                                <input type="text" class="form-control" id="fee-academic-year-filter" placeholder="Acad. Year" title="Academic Year (e.g. 2024-25)" aria-label="Filter by Academic Year" maxlength="20">
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="fee-course-filter" class="visually-hidden">Filter by Course</label>
+                                <select class="form-select" id="fee-course-filter" title="Filter by Course" aria-label="Filter by Course">
+                                    <option value="">All Courses</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="fee-dept-filter" class="visually-hidden">Filter by Department</label>
+                                <select class="form-select" id="fee-dept-filter" title="Filter by Department" aria-label="Filter by Department">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="fee-due-date-filter" class="visually-hidden">Filter by Due Date</label>
+                                <input type="date" class="form-control" id="fee-due-date-filter" title="Filter by Due Date" aria-label="Filter by Due Date">
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label for="fee-receipt-filter" class="visually-hidden">Filter by Receipt Number</label>
+                                <input type="text" class="form-control" id="fee-receipt-filter" placeholder="Receipt No" title="Filter by Receipt Number" aria-label="Filter by Receipt Number" maxlength="50">
+                            </div>
+                            <div class="col-6 col-md-1 d-flex align-items-center justify-content-center">
+                                <div class="form-check mb-0">
+                                    <input class="form-check-input" type="checkbox" id="fee-overdue-filter">
+                                    <label class="form-check-label small font-weight-bold" for="fee-overdue-filter">Overdue</label>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-1 text-md-end">
+                                <button type="button" class="btn btn-outline-secondary w-100" id="fee-clear-filters-btn" title="Clear all filters">
+                                    &#x2715; Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div id="fees-table-container"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal 1: Create / Edit Fee Invoice -->
+    <div class="modal fade" id="fee-modal" tabindex="-1" aria-labelledby="fee-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title font-weight-bold" id="fee-modal-title">Add Fee Invoice</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="fee-form" novalidate>
+                    <div class="modal-body p-4">
+                        <div id="modal-alert-container"></div>
+                        <input type="hidden" id="fee-id-input">
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="fee-student-input" class="form-label">Student <span class="text-danger">*</span></label>
+                                <select class="form-select" id="fee-student-input" required>
+                                    <option value="">Select Student...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="fee-academic-year-input" class="form-label">Academic Year <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="fee-academic-year-input" placeholder="e.g. 2024-25" maxlength="20" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="fee-type-input" class="form-label">Fee Type <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="fee-type-input" placeholder="e.g. TUITION" maxlength="50" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="fee-amount-due-input" class="form-label">Amount Due <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" id="fee-amount-due-input" step="0.01" min="0.01" max="99999999.99" placeholder="0.00" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fee-amount-paid-input" class="form-label">Amount Paid <span class="text-muted">(Optional)</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" id="fee-amount-paid-input" step="0.01" min="0" max="99999999.99" placeholder="0.00">
+                                </div>
+                                <div class="form-text text-muted">Leave empty or 0 if uncollected. Cannot exceed Amount Due.</div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="fee-due-date-input" class="form-label">Due Date <span class="text-muted">(Optional)</span></label>
+                                <input type="date" class="form-control" id="fee-due-date-input">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fee-payment-date-input" class="form-label">Payment Date <span class="text-muted">(Optional)</span></label>
+                                <input type="date" class="form-control" id="fee-payment-date-input">
+                                <div class="form-text text-muted">Defaults to today if Amount Paid > 0 and left blank.</div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="fee-receipt-input" class="form-label">Receipt Number <span class="text-muted">(Optional)</span></label>
+                                <input type="text" class="form-control" id="fee-receipt-input" maxlength="50" placeholder="e.g. REC-2026-001">
+                                <div class="form-text text-muted">Auto-generated if Amount Paid > 0 and left blank.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fee-status-input" class="form-label">Status <span class="text-muted">(Optional - Auto Calculated)</span></label>
+                                <select class="form-select" id="fee-status-input">
+                                    <option value="">Auto Calculate (Default)</option>
+                                    <option value="PENDING">PENDING</option>
+                                    <option value="PARTIAL">PARTIAL</option>
+                                    <option value="PAID">PAID</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom" id="fee-submit-btn">Save Invoice</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Record Payment / Update Status (PATCH) -->
+    <div class="modal fade" id="fee-payment-modal" tabindex="-1" aria-labelledby="fee-payment-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title font-weight-bold" id="fee-payment-modal-title">Record Payment / Update Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="fee-payment-form" novalidate>
+                    <div class="modal-body p-4">
+                        <div id="payment-modal-alert-container"></div>
+                        <input type="hidden" id="pay-fee-id-input">
+
+                        <!-- Summary Card -->
+                        <div class="card bg-light border-0 mb-3">
+                            <div class="card-body p-3 small">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">Student:</span>
+                                    <strong id="pay-summary-student">—</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">Fee Invoice:</span>
+                                    <span id="pay-summary-invoice">—</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">Amount Due:</span>
+                                    <span id="pay-summary-due" class="fw-bold">—</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Current Balance:</span>
+                                    <span id="pay-summary-balance" class="text-danger fw-bold">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pay-amount-paid-input" class="form-label">Total Amount Paid <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" id="pay-amount-paid-input" step="0.01" min="0" max="99999999.99" placeholder="0.00" required>
+                            </div>
+                            <div class="form-text text-muted">Enter cumulative total amount paid (cannot exceed Amount Due).</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pay-payment-date-input" class="form-label">Payment Date</label>
+                            <input type="date" class="form-control" id="pay-payment-date-input">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pay-receipt-input" class="form-label">Receipt Number</label>
+                            <input type="text" class="form-control" id="pay-receipt-input" maxlength="50" placeholder="e.g. REC-2026-001">
+                            <div class="form-text text-muted">Leave blank for auto-generated receipt number.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pay-status-input" class="form-label">Status Override <span class="text-muted">(Optional)</span></label>
+                            <select class="form-select" id="pay-status-input">
+                                <option value="">Auto Calculate Based on Payment</option>
+                                <option value="PENDING">PENDING</option>
+                                <option value="PARTIAL">PARTIAL</option>
+                                <option value="PAID">PAID</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom" id="pay-submit-btn">Update Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle & App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin/fees.js"></script>
+</body>
+</html>

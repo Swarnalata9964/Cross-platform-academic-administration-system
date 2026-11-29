@@ -1,0 +1,16 @@
+{
+  "name": "academic-administration-system",
+  "version": "1.0.0",
+  "description": "A cross-platform, local-first academic administration management platform designed for universities and higher-education institutions to manage academic workflows, courses, faculty, students, attendance, examinations, and departmental administration.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

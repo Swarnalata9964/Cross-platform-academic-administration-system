@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faculty Attendance - Faculty Portal - Academic Administration System">
+    <title>Faculty Attendance - Faculty Portal - Academic Administration System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .roster-radio-group .form-check { display: inline-block; margin-right: 0.5rem; }
+        .roster-radio-group .form-check-input { cursor: pointer; }
+        .roster-radio-group .form-check-label { cursor: pointer; font-size: 0.85rem; }
+        .session-locked-banner { background: #d1e7dd; border: 1px solid #badbcc; border-radius: 6px; padding: 0.75rem 1rem; }
+        .table-roster th, .table-roster td { vertical-align: middle; }
+        .time-window-badge.window-open { background: #d1e7dd; color: #0a3622; border: 1px solid #badbcc; }
+        .time-window-badge.window-closed { background: #f8d7da; color: #58151c; border: 1px solid #f5c2c7; }
+        .session-history-row { cursor: pointer; }
+        .session-history-row:hover td { background: #f0f4ff; }
+        #roster-panel { display: none; }
+        #session-view-panel { display: none; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="faculty-sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <a href="dashboard.html" class="sidebar-brand">
+                    <span>👩‍🏫</span> Faculty Portal
+                </a>
+                <button type="button" class="btn btn-sm btn-outline-light d-lg-none" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link" id="nav-dashboard">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="profile.html" class="sidebar-link" id="nav-profile">
+                        <span>👤</span> My Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="faculty-subjects.html" class="sidebar-link" id="nav-subjects">
+                        <span>📚</span> My Subjects
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="enrollments.html" class="sidebar-link" id="nav-enrollments">
+                        <span>🎓</span> Enrollments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="attendance.html" class="sidebar-link active" id="nav-attendance">
+                        <span>📋</span> Attendance
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="examinations.html" class="sidebar-link" id="nav-examinations">
+                        <span>📝</span> Examinations
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="results.html" class="sidebar-link" id="nav-results">
+                        <span>📈</span> Results
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="timetable.html" class="sidebar-link" id="nav-timetable">
+                        <span>📅</span> Timetable
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="notifications.html" class="sidebar-link" id="nav-notifications">
+                        <span>🔔</span> Notifications
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-details">
+                        <div class="sidebar-user-name" id="user-display-email">Faculty Member</div>
+                        <div class="sidebar-user-role">FACULTY STAFF</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-main">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="top-header-title">Faculty Attendance</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="ams-badge ams-badge-faculty" id="role-badge">FACULTY</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="logout-btn" onclick="auth.logout()">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <main class="dashboard-body" id="main-content" tabindex="-1">
+                <div id="alert-container"></div>
+
+                <!-- Banner Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <div>
+                            <h2 class="h4 fw-bold text-primary mb-1">📋 Bulk Class Attendance</h2>
+                            <p class="text-secondary mb-0">Mark attendance for the entire class in one submission. Each session is locked after submission.</p>
+                        </div>
+                        <div id="time-window-badge" class="time-window-badge px-3 py-2 rounded small fw-semibold">
+                            ⏰ Attendance Window: 09:00–17:00 (Asia/Kolkata)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Stat Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-2-4">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Sessions</h3>
+                                <div class="stat-icon">📋</div>
+                            </div>
+                            <div class="stat-value" id="stat-sessions-count">—</div>
+                            <p class="stat-desc">Submitted sessions</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-2-4">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Present</h3>
+                                <div class="stat-icon">✅</div>
+                            </div>
+                            <div class="stat-value text-success" id="stat-present-count">—</div>
+                            <p class="stat-desc">Present records</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-2-4">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Absent</h3>
+                                <div class="stat-icon">❌</div>
+                            </div>
+                            <div class="stat-value text-danger" id="stat-absent-count">—</div>
+                            <p class="stat-desc">Absent records</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-2-4">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Late</h3>
+                                <div class="stat-icon">⚠️</div>
+                            </div>
+                            <div class="stat-value text-warning" id="stat-late-count">—</div>
+                            <p class="stat-desc">Late arrivals</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-2-4">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <h3 class="stat-card-title">Students</h3>
+                                <div class="stat-icon">👨‍🎓</div>
+                            </div>
+                            <div class="stat-value text-primary" id="stat-students-count">—</div>
+                            <p class="stat-desc">Distinct students</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === Bulk Attendance Form Panel === -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 border-bottom">
+                        <h2 class="h6 fw-bold mb-0">📝 New Attendance Session</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-12 col-md-4">
+                                <label for="att-assignment-select" class="form-label fw-semibold small">Subject / Assignment <span class="text-danger">*</span></label>
+                                <select id="att-assignment-select" class="form-select">
+                                    <option value="">— Select Subject —</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <label for="att-date-input" class="form-label fw-semibold small">Attendance Date <span class="text-danger">*</span></label>
+                                <input type="date" id="att-date-input" class="form-control">
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <label for="att-session-name-input" class="form-label fw-semibold small">Session Name <span class="text-danger">*</span></label>
+                                <input type="text" id="att-session-name-input" class="form-control" value="MORNING_SESSION" placeholder="e.g. MORNING_SESSION" maxlength="100">
+                            </div>
+                            <div class="col-12 col-md-2">
+                                <button type="button" id="load-roster-btn" class="btn btn-primary-custom w-100" disabled>
+                                    Load Roster
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === Roster Panel (shown after Load) === -->
+                <div id="roster-panel" class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h2 class="h6 fw-bold mb-0">👥 Class Roster</h2>
+                        <span id="roster-progress-badge" class="badge bg-light text-dark border small">0 of 0 marked</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-roster mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width:3rem">#</th>
+                                        <th>Student Name</th>
+                                        <th>USN</th>
+                                        <th style="min-width:260px">Status <span class="text-danger">*</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="roster-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white py-3 d-flex justify-content-between align-items-center">
+                        <span id="roster-validation-msg" class="text-danger small"></span>
+                        <button type="button" id="submit-attendance-btn" class="btn btn-success" disabled>
+                            ✅ Submit Attendance for Class
+                        </button>
+                    </div>
+                </div>
+
+                <!-- === Session Detail View (read-only after submit or history click) === -->
+                <div id="session-view-panel" class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h2 class="h6 fw-bold mb-0" id="session-view-title">📋 Session Details</h2>
+                        <button type="button" id="close-session-view-btn" class="btn btn-outline-secondary btn-sm">✕ Close</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="session-locked-banner" class="session-locked-banner mb-3"></div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Student Name</th>
+                                        <th>USN</th>
+                                        <th>Status</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="session-view-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === Session History Card === -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                        <h2 class="h6 fw-bold mb-0">🗂️ Session History</h2>
+                        <span class="badge bg-light text-dark border small" id="history-count-badge">0 sessions</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="session-history-container">
+                            <div class="p-4 text-muted text-center">Select a subject to view session history.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle & App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/faculty/attendance.js"></script>
+</body>
+</html>
