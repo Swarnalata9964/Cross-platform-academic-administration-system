@@ -94,7 +94,7 @@ const app = require("./app");
 
 const PORT = process.env.PORT || 5000;
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running at http://localhost:${PORT}`);
     if (process.env.DB_NAME) {
         console.log(`Configured database: ${process.env.DB_NAME}`);
